@@ -13,7 +13,7 @@ public:
 	~ConversionInterfaceFactory();
 
 	const InterfaceList& GetInterfaces() const;
-	ConversionInterface *GetInterface(int Type);
+	ConversionInterface *GetInterface(int Type) const;
 	ConversionInterface *GetSelectedInterface() const;
 	bool SelectInterface(int Type);
 
@@ -22,7 +22,7 @@ private:
 	ConversionInterfaceFactory& operator=(const ConversionInterfaceFactory &);
 
 private:
-	InterfaceList Interfaces;
+	const InterfaceList Interfaces;
 	ConversionInterface *Selected;
 };
 

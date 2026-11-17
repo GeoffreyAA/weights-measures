@@ -32,40 +32,42 @@
 #include "TestZeroInterface.h"
 #endif
 
-ConversionInterfaceFactory::ConversionInterfaceFactory() : Selected(nullptr)
+ConversionInterfaceFactory::ConversionInterfaceFactory() : Interfaces({ new AccelerationInterface,
+																		new AngleInterface,
+																		new AreaInterface,
+																		new AstronomyInterface,
+																		new DataRateInterface,
+																		new DensityInterface,
+																		new EnergyInterface,
+																		new ForceInterface,
+																		new GroceriesInterface,
+																		new InformationInterface,
+																		new LengthInterface,
+																		new MassInterface,
+																		new MetricInterface,
+																		new PixelDensityInterface,
+																		new PowerInterface,
+																		new PressureInterface,
+																		new SpaceTravelInterface,
+																		new SpeedInterface,
+																		new StorageInterface,
+																		new TemperatureInterface,
+																		new TorqueInterface,
+																		new TimeInterface,
+																		new VolumeInterface,
+																		new VolumeUKInterface,
+																		new VolumeUSInterface
+
+																		#ifdef _DEBUG
+																		,
+																		new TestInterface,
+																		new TestZeroInterface
+																		#endif
+
+																		}),
+
+																		Selected(nullptr)
 {
-	Interfaces.reserve(25);
-
-	Interfaces.push_back(new AccelerationInterface);
-	Interfaces.push_back(new AngleInterface);
-	Interfaces.push_back(new AreaInterface);
-	Interfaces.push_back(new AstronomyInterface);
-	Interfaces.push_back(new DataRateInterface);
-	Interfaces.push_back(new DensityInterface);
-	Interfaces.push_back(new EnergyInterface);
-	Interfaces.push_back(new ForceInterface);
-	Interfaces.push_back(new GroceriesInterface);
-	Interfaces.push_back(new InformationInterface);
-	Interfaces.push_back(new LengthInterface);
-	Interfaces.push_back(new MassInterface);
-	Interfaces.push_back(new MetricInterface);
-	Interfaces.push_back(new PixelDensityInterface);
-	Interfaces.push_back(new PowerInterface);
-	Interfaces.push_back(new PressureInterface);
-	Interfaces.push_back(new SpaceTravelInterface);
-	Interfaces.push_back(new SpeedInterface);
-	Interfaces.push_back(new StorageInterface);
-	Interfaces.push_back(new TemperatureInterface);
-	Interfaces.push_back(new TorqueInterface);
-	Interfaces.push_back(new TimeInterface);
-	Interfaces.push_back(new VolumeInterface);
-	Interfaces.push_back(new VolumeUKInterface);
-	Interfaces.push_back(new VolumeUSInterface);
-
-#ifdef _DEBUG
-	Interfaces.push_back(new TestInterface);
-	Interfaces.push_back(new TestZeroInterface);
-#endif
 }
 
 ConversionInterfaceFactory::~ConversionInterfaceFactory()
@@ -78,7 +80,7 @@ const ConversionInterfaceFactory::InterfaceList& ConversionInterfaceFactory::Get
 	return Interfaces;
 }
 
-ConversionInterface *ConversionInterfaceFactory::GetInterface(int Type)
+ConversionInterface *ConversionInterfaceFactory::GetInterface(int Type) const
 {
 	for (InterfaceList::const_iterator i = Interfaces.begin(); i != Interfaces.end(); i++)
 	{
