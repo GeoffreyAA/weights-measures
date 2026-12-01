@@ -52,8 +52,8 @@ ConversionInterfaceFactory::ConversionInterfaceFactory() : Interfaces({ new Acce
 																		new SpeedInterface,
 																		new StorageInterface,
 																		new TemperatureInterface,
-																		new TorqueInterface,
 																		new TimeInterface,
+																		new TorqueInterface,
 																		new VolumeInterface,
 																		new VolumeUKInterface,
 																		new VolumeUSInterface
