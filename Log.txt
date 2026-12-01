@@ -4,7 +4,7 @@ Version 1.12.436 (November 12, 2026)
 - Area: added square centimetres
 - Energy: changed Btu definition to International Table
 - Groceries: simplified implementation
-- Length: redefined in terms of metre (from millimetre), and added nautical mile
+- Length: redefined in terms of metre (from millimetre), and added nautical miles
 - Mass: added milligrams and short tons
 - Metric: added femto and pico, removed exa, zetta, and yotta,
   and added abbreviations
